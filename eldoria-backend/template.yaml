@@ -1,0 +1,91 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+
+Description: Eldoria LMS Backend — FastAPI on AWS Lambda + API Gateway
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: python3.11
+    Handler: app.main.handler
+    Environment:
+      Variables:
+        DYNAMO_TABLE_NAME: !Ref EldoriaTable
+        S3_BUCKET_NAME: !Ref EldoriaBucket
+        CLOUDFRONT_DOMAIN: https://cdn.eldoria.app
+        JWT_SECRET: "temp_secret_for_dev_change_in_prod"
+        AWS_REGION: !Ref AWS::Region
+
+Resources:
+  EldoriaTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "eldoria-main-${AWS::StackName}"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+        - AttributeName: sk
+          AttributeType: S
+        - AttributeName: leaderboard_pk
+          AttributeType: S
+        - AttributeName: xp
+          AttributeType: N
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+        - AttributeName: sk
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: xp-leaderboard-index
+          KeySchema:
+            - AttributeName: leaderboard_pk
+              KeyType: HASH
+            - AttributeName: xp
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+
+  EldoriaBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "eldoria-storage-${AWS::AccountId}-${AWS::Region}"
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ["*"]
+            AllowedMethods: ["GET", "PUT", "POST", "DELETE", "HEAD"]
+            AllowedOrigins: ["*"]
+            MaxAge: 3000
+
+  EldoriaFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "eldoria-api-${AWS::StackName}"
+      CodeUri: .
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref EldoriaTable
+        - S3CrudPolicy:
+            BucketName: !Ref EldoriaBucket
+      Events:
+        ApiEvent:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+        RootEvent:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: ANY
+
+Outputs:
+  ApiUrl:
+    Description: "API Gateway endpoint URL"
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  S3BucketName:
+    Description: "S3 Bucket Name"
+    Value: !Ref EldoriaBucket
+  DynamoTableName:
+    Description: "DynamoDB Table Name"
+    Value: !Ref EldoriaTable

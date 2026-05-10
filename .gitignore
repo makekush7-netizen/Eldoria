@@ -1,0 +1,46 @@
+# ── Sensitive / Secret ──────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Internal Planning Docs (NOT for public) ──────────────
+ELDORIA_PRD.md
+EXEC_PROMPT_1_FRONTEND.md
+EXEC_PROMPT_2_BACKEND.md
+*.prd
+*.exec_prompt
+
+# ── AWS ──────────────────────────────────────────────────
+.aws/
+*.zip
+samconfig.toml
+.aws-sam/
+
+# ── Node ─────────────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+.cache/
+
+# ── Python ───────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.Python
+*.egg-info/
+
+# ── IDE / OS ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/settings.json
+
+# ── Logs / Temp ──────────────────────────────────────────
+*.log
+tmp/
+temp/

@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #FFF8E7;
+    color: #1C1A2E;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/60 backdrop-blur-md rounded-3xl shadow-glass border border-white/40;
+  }
+
+  .aura-input {
+    @apply w-full px-5 py-3 rounded-2xl border border-aura-lavender/30 bg-white/50 
+           text-guild-dark placeholder-guild-light font-dm
+           focus:outline-none focus:ring-2 focus:ring-aura-lavender/50 focus:border-aura-lavender
+           transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply rounded-full px-8 py-3 font-dm font-semibold text-white
+           bg-gradient-to-r from-aura-lavender to-guild-mid
+           hover:shadow-glow-lavender hover:scale-105
+           active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-gold {
+    @apply rounded-full px-8 py-3 font-dm font-semibold text-guild-dark
+           bg-gradient-to-r from-aura-gold to-yellow-300
+           hover:shadow-glow-gold hover:scale-105
+           active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply rounded-full px-8 py-3 font-dm font-semibold text-guild-mid
+           border-2 border-aura-lavender/40 bg-transparent
+           hover:bg-aura-lavender/10 hover:border-aura-lavender
+           active:scale-95 transition-all duration-200 cursor-pointer;
+  }
+
+  .page-bg {
+    @apply min-h-screen bg-cream-100;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4B5FD;
+  border-radius: 10px;
+}
+
+/* Blob animations */
+.blob {
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Shimmer loading */
+.shimmer {
+  background: linear-gradient(90deg, #f0e6ff 25%, #ffe6f0 50%, #f0e6ff 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
