@@ -102,6 +102,7 @@ def package_lambda():
 
     print("  Installing dependencies...")
     run(f"pip install -r requirements.txt -t {pkg_dir} -q")
+    run(f"pip install bcrypt pydantic-core pydantic --platform manylinux2014_x86_64 --only-binary=:all: --python-version 311 --target {pkg_dir} --upgrade -q")
 
     print("  Copying app code...")
     shutil.copytree("app", os.path.join(pkg_dir, "app"))
