@@ -63,19 +63,40 @@
   }
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #C4B5FD;
-  border-radius: 10px;
+/* ────────────────────────────────────────────────
+   Magic Heading — animated aurora sweep gradient
+   ──────────────────────────────────────────────── */
+.magic-heading-gradient {
+  background: linear-gradient(
+    to right,
+    #8B5CF6,
+    #06B6D4,
+    #10B981,
+    #F59E0B,
+    #8B5CF6
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: aurora-sweep 8s linear infinite;
 }
 
-/* Blob animations */
+@keyframes aurora-sweep {
+  to { background-position: 200% center; }
+}
+
+/* ────────────────────────────────────────────────
+   Custom scrollbar
+   ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #C4B5FD; border-radius: 10px; }
+
+/* ────────────────────────────────────────────────
+   Blob / ambient background shapes
+   ──────────────────────────────────────────────── */
 .blob {
   border-radius: 50%;
   filter: blur(60px);
@@ -84,9 +105,48 @@
   pointer-events: none;
 }
 
-/* Shimmer loading */
+/* ────────────────────────────────────────────────
+   Shimmer loading skeleton
+   ──────────────────────────────────────────────── */
 .shimmer {
   background: linear-gradient(90deg, #f0e6ff 25%, #ffe6f0 50%, #f0e6ff 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ────────────────────────────────────────────────
+   Sidebar shimmer sweep
+   ──────────────────────────────────────────────── */
+@keyframes sidebar-shimmer {
+  0%   { left: -100%; }
+  100% { left: 200%; }
+}
+
+/* ────────────────────────────────────────────────
+   Magic text pulse (for badges etc.)
+   ──────────────────────────────────────────────── */
+@keyframes magic-pulse {
+  0%, 100% { text-shadow: 0 0 8px rgba(196,181,253,0.6); }
+  50%       { text-shadow: 0 0 20px rgba(196,181,253,1), 0 0 40px rgba(103,232,249,0.6); }
+}
+
+.magic-pulse {
+  animation: magic-pulse 2.5s ease-in-out infinite;
+}
+
+/* ────────────────────────────────────────────────
+   Glow border animation
+   ──────────────────────────────────────────────── */
+@keyframes glow-border {
+  0%, 100% { box-shadow: 0 0 0px rgba(196,181,253,0); }
+  50%       { box-shadow: 0 0 20px rgba(196,181,253,0.5), 0 0 40px rgba(103,232,249,0.2); }
+}
+
+.glow-border {
+  animation: glow-border 3s ease-in-out infinite;
 }
